@@ -40,6 +40,15 @@
   .nav button { background:#1e3a8a; color:#fff; padding:.35rem 1rem; border-radius:999px; }
   .nav button:disabled { background:#9ca3af; }
   .tag { display:inline-block; font-size:.8rem; font-weight:700; padding:.1rem .6rem; border-radius:999px; margin-right:.4rem; }
+  /* 一鍵複製 */
+  .code-wrap { position:relative; }
+  .code-wrap > .code-block { padding-right:3rem; }
+  .copy-btn { position:absolute; top:.45rem; right:.45rem; z-index:5; display:flex; align-items:center; gap:.25rem;
+              background:rgba(255,255,255,.12); color:#d4d4d4; border:1px solid rgba(255,255,255,.25);
+              border-radius:.35rem; padding:.25rem .4rem; font-size:.75rem; line-height:1; cursor:pointer; opacity:.75; }
+  .copy-btn:hover { opacity:1; background:rgba(255,255,255,.22); }
+  .copy-btn.done { color:#86efac; border-color:#86efac; opacity:1; }
+  .copy-btn svg { width:15px; height:15px; }
 </style>
 </head>
 <body class="font-sans text-gray-800">
@@ -195,7 +204,7 @@ df["DPS"] = df["Close"] * df["DivYield"] / 100
 <span class="cm"># 排序：由小到大、由大到小</span>
 df.sort_values("PE")
 df.sort_values("DivYield", ascending=False)</div>
-        <div class="code-block mt-3" style="font-size:.9rem;">       Industry  Close  EPS  DivYield    PE  DPS
+        <div class="code-block no-copy mt-3" style="font-size:.9rem;">       Industry  Close  EPS  DivYield    PE  DPS
 Name                                            
 Apex       Tech    100    5       2.0  20.0  2.0
 Bolt       Tech     50    2       3.0  25.0  1.5
@@ -207,7 +216,7 @@ Fleet  Shipping     40    4       6.0  10.0  2.4</div>
       <div class="text-lg">
         <p class="mb-3">💡 <b>向量化運算</b>：pandas 按 index 把每家公司的股價和 EPS 配對相除，一行就算完全部公司（回想單元 3 的「按名字配對」），不必像單元 2 寫 for 迴圈。</p>
         <p class="mb-3">💡 <code class="i">df["新欄名"] = ...</code>：欄名不存在就新增、已存在就覆蓋——和 dict 一樣。</p>
-        <p class="bg-red-50 border-l-4 border-red-600 p-3 rounded"><b>注意Echo公司：本益比 −20 倍。</b><br>EPS 為負代表虧損，負的本益比<b>沒有「便宜」的意思</b>，證交所直接顯示「-」。但程式不會知道，照樣算出 −20。</p>
+        <p class="bg-red-50 border-l-4 border-red-600 p-3 rounded"><b>注意Echo公司：本益比 −20 倍。</b><br>EPS 為負代表虧損，負的本益比<b>沒有「便宜」的意思</b>，證交所直接顯示「-」。但程式不會知道，照樣算出 −20。<br>👉 怎麼處理？下一頁 Q3 會示範：篩選時加上 <code class="i">PE &gt; 0</code>；第 5 節會介紹另一種作法：讓虧損公司的本益比保持 NaN。</p>
       </div>
     </div>
   </div>
@@ -251,7 +260,7 @@ print(df[c].index.tolist())</div>
     <div class="grid md:grid-cols-2 gap-6">
       <div>
         <div class="code-block" style="font-size:.9rem;">df.groupby("Industry")["Close"].mean()</div>
-        <div class="code-block mt-2" style="font-size:.9rem;">Industry
+        <div class="code-block no-copy mt-2" style="font-size:.9rem;">Industry
 Finance     25.0
 Shipping    50.0
 Tech        75.0
@@ -259,7 +268,7 @@ Name: Close, dtype: float64</div>
         <p class="font-bold text-blue-900 mt-4 mb-2">一次算好幾個統計量</p>
         <div class="code-block" style="font-size:.9rem;">g = df.groupby("Industry")["DivYield"]
 g.agg(["count", "mean", "max"])</div>
-        <div class="code-block mt-2" style="font-size:.9rem;">          count  mean  max
+        <div class="code-block no-copy mt-2" style="font-size:.9rem;">          count  mean  max
 Industry                  
 Finance       2   4.5  5.0
 Shipping      2   3.0  6.0
@@ -329,7 +338,7 @@ t = df.groupby("Industry").agg(
         pe_median=("PE", "median"),
         yld=("DivYield", "mean"))
 t.sort_values("n", ascending=False).head(6)</div>
-        <div class="code-block mt-2" style="font-size:.86rem;">          n  pe_mean  pe_median   yld
+        <div class="code-block no-copy mt-2" style="font-size:.86rem;">          n  pe_mean  pe_median   yld
 Industry
 半導體業      5    42.33      28.75  1.58
 金融保險業     5    16.26      16.36  3.26
@@ -420,7 +429,7 @@ pe.fillna(0)             <span class="cm"># 用 0 補 ← 危險！</span></div>
         <div class="code-block" style="font-size:.88rem;">raw = pd.read_csv(DATA_URL + "tw_valuation_raw.csv")
 print(raw.shape)      <span class="cm"># (31, 9)</span>
 print(raw.dtypes)</div>
-        <div class="code-block mt-2" style="font-size:.86rem;">證券代號       int64    ← 代碼變數字
+        <div class="code-block no-copy mt-2" style="font-size:.86rem;">證券代號       int64    ← 代碼變數字
 證券名稱      object
 產業別       object
 收盤價       object    ← 數字欄卻是 object
@@ -432,7 +441,7 @@ print(raw.dtypes)</div>
       </div>
       <div class="text-lg">
         <p class="font-bold text-blue-900 mb-2">打開檔案看原因</p>
-        <div class="code-block mb-3" style="font-size:.82rem;">證券代號,證券名稱,產業別,收盤價,殖利率(%),...,本益比,...
+        <div class="code-block no-copy mb-3" style="font-size:.82rem;">證券代號,證券名稱,產業別,收盤價,殖利率(%),...,本益比,...
 1101,台泥,水泥工業,26.30,3.04,114,-,0.85,115/2
 2330,台積電,半導體業,"2,480.00",0.89,114,28.75,...</div>
         <ol class="list-decimal pl-6 space-y-1">
@@ -605,7 +614,7 @@ print(df.groupby("Industry")["PE"].count()["水泥工業"])</div>
     <div class="grid md:grid-cols-2 gap-6 text-lg">
       <div>
         <p class="font-bold text-blue-900 mb-2">A. 預測輸出（mini_stocks，已新增 PE 欄）</p>
-        <div class="code-block" style="font-size:.86rem;"><span class="cm"># A1</span>
+        <div class="code-block no-copy" style="font-size:.86rem;"><span class="cm"># A1</span>
 c = (df["Industry"] == "Finance") | (df["EPS"] &lt; 0)
 print(df[c].index.tolist())
 <span class="cm"># A2</span>
@@ -665,6 +674,28 @@ A4: [12.5, 10.25, 8.0]</span><br>A2：Shipping 組的最小值是Echo的 −20�
     if (e.target.tagName === 'INPUT') return;
     if (e.key === 'ArrowRight' || e.key === 'PageDown') go(1);
     if (e.key === 'ArrowLeft'  || e.key === 'PageUp')   go(-1);
+  });
+  // 一鍵複製：預測輸出（.pq）與輸出結果（.no-copy）不加
+  const ICON_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+  const ICON_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>已複製</span>';
+  function copyText(t){
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
+    const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+    return Promise.resolve();
+  }
+  document.querySelectorAll('.code-block').forEach(cb => {
+    if (cb.closest('.pq') || cb.classList.contains('no-copy')) return;
+    const wrap = document.createElement('div'); wrap.className = 'code-wrap';
+    cb.parentNode.insertBefore(wrap, cb); wrap.appendChild(cb);
+    const btn = document.createElement('button'); btn.className = 'copy-btn'; btn.title = '複製程式碼'; btn.innerHTML = ICON_COPY;
+    btn.addEventListener('click', () => {
+      copyText(cb.textContent.replace(/\s+$/, '') + '\n').then(() => {
+        btn.classList.add('done'); btn.innerHTML = ICON_OK;
+        setTimeout(() => { btn.classList.remove('done'); btn.innerHTML = ICON_COPY; }, 1500);
+      });
+    });
+    wrap.appendChild(btn);
   });
   show(0);
 </script>
