@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>單元 3 題庫｜pandas 入門（橫斷面）</title><style>
+body{margin:0;background:#f3f4f6;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;color:#1f2937}
+.wrap{max-width:900px;margin:0 auto;padding:1.5rem 1rem 4rem}
+.hero{background:#1e3a8a;color:#fff;border-radius:1rem;padding:1.6rem 1.8rem;margin-bottom:1rem}
+.hero .k{opacity:.8;font-size:.95rem}.hero h1{margin:.3rem 0;font-size:1.9rem}.hero p{margin:.2rem 0}
+.note{background:#fffbeb;border:2px solid #f59e0b;border-radius:.75rem;padding:.9rem 1.1rem;margin-bottom:1rem;line-height:1.6}
+.bar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);border-radius:.75rem;box-shadow:0 2px 8px rgba(0,0,0,.08);
+     padding:.6rem 1rem;margin-bottom:1rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.bar b{color:#1e3a8a}.bar button{margin-left:auto;background:#1e3a8a;color:#fff;border:0;border-radius:999px;padding:.35rem 1rem;cursor:pointer}
+.bar label{font-size:.9rem;cursor:pointer}
+h2{color:#1e3a8a;font-size:1.3rem;margin:1.6rem 0 .6rem;border-bottom:2px solid #1e3a8a;padding-bottom:.2rem}
+.q{background:#fff;border-radius:.75rem;box-shadow:0 1px 4px rgba(0,0,0,.08);padding:1rem 1.2rem;margin-bottom:.9rem}
+.qh{font-weight:700;margin-bottom:.5rem}.tag{display:inline-block;font-size:.78rem;font-weight:700;padding:.05rem .55rem;border-radius:999px;margin-left:.35rem}
+.lv-基本{background:#dbeafe;color:#1e40af}.lv-中等{background:#fef3c7;color:#92400e}.lv-陷阱{background:#fee2e2;color:#991b1b}
+.ai{background:#fce7f3;color:#9d174d}
+.stem{margin:.2rem 0 .5rem}
+pre{background:#1e1e1e;color:#d4d4d4;padding:.7rem 1rem;border-radius:.5rem;font-family:Consolas,"Courier New",monospace;font-size:.95rem;line-height:1.5;overflow-x:auto;margin:.4rem 0 .7rem}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:.45rem}
+@media(max-width:640px){.opts{grid-template-columns:1fr}}
+.opt{display:flex;gap:.5rem;align-items:flex-start;text-align:left;border:1.5px solid #d1d5db;background:#fff;border-radius:.5rem;padding:.45rem .7rem;cursor:pointer;font-size:1rem}
+.opt:hover{border-color:#1e3a8a}.opt .l{font-weight:700;color:#1e3a8a}
+.opt code{font-family:Consolas,monospace;white-space:pre-wrap}
+.opt.ok{border-color:#059669;background:#ecfdf5}.opt.no{border-color:#dc2626;background:#fef2f2}
+.opt:disabled{cursor:default;color:#1f2937;opacity:1}
+.exp{display:none;margin-top:.6rem;border-left:4px solid #059669;background:#ecfdf5;padding:.55rem .9rem;border-radius:.3rem;line-height:1.6}
+.exp.show{display:block}.exp.wrong{border-color:#dc2626;background:#fef2f2}
+table.d{border-collapse:collapse;margin:.4rem 0 .7rem;font-size:.95rem}
+table.d th{background:#1e3a8a;color:#fff;padding:.3rem .7rem}table.d td{border-bottom:1px solid #e5e7eb;padding:.3rem .7rem;text-align:center}
+.foot{color:#6b7280;font-size:.9rem;margin-top:2rem;text-align:center}
+.hide{display:none}
+</style></head><body><div class="wrap">
+<div class="hero"><div class="k">R 與 Python 金融計算｜115 學年度第 1 學期｜期末考複習題庫</div>
+<h1>單元 3 題庫：pandas 入門（橫斷面）</h1><p>Series・DataFrame・index 與欄・loc / iloc・按名字配對・真實資料　·　共 20 題</p></div>
+<div class="note">📝 <b>使用方式</b>：先在紙上寫下你預測的輸出，再點選答案。點選後會顯示正確答案和解析。<br>
+期末考是<b>紙筆、不開放 AI 的四選一選擇題</b>，題型和這份題庫相同，但<b>數字和情境會不一樣</b>，背答案沒有用，要弄懂原因。<br>
+標 <span class="tag ai">⚠️ AI 常犯錯誤</span> 的題目來自講義的「AI 常犯錯誤」專欄，是期末考的重點。</div>
+
+<div class="note">📋 <b>第 5～12 題、第 16 題使用 mini_stocks 的 df</b>（各題都從這份原始資料開始）：
+<pre>df = pd.read_csv(DATA_URL + "mini_stocks.csv", index_col="Name")</pre><table class="d"><tr><th>Name（index）</th><th>Industry</th><th>Close</th><th>EPS</th><th>DivYield (%)</th></tr>
+<tr><td>Apex</td><td>Tech</td><td>100</td><td>5</td><td>2.0</td></tr>
+<tr><td>Bolt</td><td>Tech</td><td>50</td><td>2</td><td>3.0</td></tr>
+<tr><td>Crown</td><td>Finance</td><td>30</td><td>2</td><td>5.0</td></tr>
+<tr><td>Delta</td><td>Finance</td><td>20</td><td>1</td><td>4.0</td></tr>
+<tr><td>Echo</td><td>Shipping</td><td>60</td><td>-3</td><td>0.0</td></tr>
+<tr><td>Fleet</td><td>Shipping</td><td>40</td><td>4</td><td>6.0</td></tr></table></div>
+<div class="bar"><span id="st"></span><label><input type="checkbox" id="ft" onchange="filt()"> 只看陷阱與 AI 常犯錯誤題</label><button onclick="reset()">全部重做</button></div>
+<h2>1. Series</h2>
+<div class="q" data-ans="1" data-trap="0"><div class="qh">第 1 題 <span class="tag lv-基本">基本</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre>s = pd.Series([80, 45, 60, 25], index=[&quot;Alice&quot;, &quot;Bill&quot;, &quot;Cathy&quot;, &quot;David&quot;])
+print(s[&quot;Bill&quot;], s.iloc[2])</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>80 60</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>45 60</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>45 45</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>60 45</code></button></div>
+<div class="exp"><b class="r"></b><br>s["Bill"] 用名字取值 → 45；iloc[2] 用位置（從 0 起）→ 第 3 個 Cathy 的 60。</div></div>
+<div class="q" data-ans="2" data-trap="0"><div class="qh">第 2 題 <span class="tag lv-基本">基本</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre>s = pd.Series([80, 45, 60, 25], index=[&quot;Alice&quot;, &quot;Bill&quot;, &quot;Cathy&quot;, &quot;David&quot;])
+print(s.idxmin(), s.min())</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>3 25</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>25 David</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>David 25</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>Alice 80</code></button></div>
+<div class="exp"><b class="r"></b><br>idxmin() 回傳最小值的「名字」David；min() 回傳值 25。</div></div>
+<div class="q" data-ans="1" data-trap="0"><div class="qh">第 3 題 <span class="tag lv-中等">中等</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre>s = pd.Series([80, 45, 60, 25], index=[&quot;Alice&quot;, &quot;Bill&quot;, &quot;Cathy&quot;, &quot;David&quot;])
+print(s[[&quot;Bill&quot;, &quot;Cathy&quot;]].mean())</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>47.5</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>52.5</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>105</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>52</code></button></div>
+<div class="exp"><b class="r"></b><br>用 list 一次取兩個名字：(45 + 60) / 2 = 52.5。</div></div>
+<div class="q" data-ans="2" data-trap="1"><div class="qh">第 4 題 <span class="tag lv-陷阱">陷阱</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre>t = pd.Series([30, 10, 20])
+t2 = t.sort_values()
+print(t2[0], t2.iloc[0])</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>30 30</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>10 10</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>30 10</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>10 30</code></button></div>
+<div class="exp"><b class="r"></b><br>沒指定 index，自動給 0、1、2。排序後順序變成 10、20、30，但每個值仍帶著原本的名字：t2[0] 是「名字為 0」的 30；iloc[0] 是「位置 0」的 10。</div></div>
+<h2>2. DataFrame：index 與欄位</h2>
+<div class="q" data-ans="2" data-trap="0"><div class="qh">第 5 題 <span class="tag lv-基本">基本</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre>print(df.loc[&quot;Delta&quot;, &quot;EPS&quot;], df[&quot;DivYield&quot;][&quot;Bolt&quot;])</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>20 3.0</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>1 3</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>1 3.0</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>3.0 1</code></button></div>
+<div class="exp"><b class="r"></b><br>loc[列名, 欄名] 先列後欄；df[欄名][列名] 先欄後列。DivYield 是小數欄，所以是 3.0。</div></div>
+<div class="q" data-ans="3" data-trap="0"><div class="qh">第 6 題 <span class="tag lv-中等">中等</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre>row = df.loc[&quot;Echo&quot;]
+print(row[&quot;Industry&quot;], row.index[1])</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>Shipping 60</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>Echo Close</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>Shipping Bolt</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>Shipping Close</code></button></div>
+<div class="exp"><b class="r"></b><br>取出「一列」得到的 Series，它的 index 是欄名：Industry、Close、EPS、DivYield，位置 1 是 Close。</div></div>
+<div class="q" data-ans="0" data-trap="0"><div class="qh">第 7 題 <span class="tag lv-基本">基本</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre>print(df[&quot;Close&quot;].idxmin(), df[&quot;EPS&quot;].idxmin())</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>Delta Echo</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>Echo Delta</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>20 -3</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>Delta Delta</code></button></div>
+<div class="exp"><b class="r"></b><br>取出「一欄」，index 是公司名；股價最低 Delta（20），EPS 最低 Echo（−3）。</div></div>
+<div class="q" data-ans="0" data-trap="1"><div class="qh">第 8 題 <span class="tag lv-陷阱">陷阱</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre>print(df[&quot;Apex&quot;])</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>KeyError</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>100</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>Apex 那一列的所有資料</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>Tech</code></button></div>
+<div class="exp"><b class="r"></b><br>df[ ] 中括號裡放的是「欄名」，沒有一欄叫 Apex，所以出現 KeyError。要取一列請用 df.loc["Apex"]。</div></div>
+<h2>3. loc（名字）vs. iloc（位置）</h2>
+<div class="q" data-ans="1" data-trap="0"><div class="qh">第 9 題 <span class="tag lv-基本">基本</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre>print(df.iloc[2:5][&quot;EPS&quot;].tolist())</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>[2, 1, -3, 4]</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>[2, 1, -3]</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>[2, 2, 1]</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>[1, -3, 4]</code></button></div>
+<div class="exp"><b class="r"></b><br>iloc[2:5] 是位置 2、3、4（Crown、Delta、Echo），不含位置 5。</div></div>
+<div class="q" data-ans="1" data-trap="0"><div class="qh">第 10 題 <span class="tag lv-中等">中等</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre>print(df.loc[&quot;Crown&quot;:&quot;Fleet&quot;, &quot;Close&quot;].sum())</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>200</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>150</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>90</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>110</code></button></div>
+<div class="exp"><b class="r"></b><br>loc 用名字取範圍，包含結尾 Fleet：30 + 20 + 60 + 40 = 150。（不含 Fleet 會是 110）</div></div>
+<div class="q" data-ans="0" data-trap="0"><div class="qh">第 11 題 <span class="tag lv-中等">中等</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre>print(df.iloc[-1, 1], df.iloc[0, 0])</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>40 Tech</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>Shipping 100</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>4 Tech</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>40 Apex</code></button></div>
+<div class="exp"><b class="r"></b><br>欄的順序是 Industry(0)、Close(1)、EPS(2)、DivYield(3)。iloc[-1, 1] 是最後一列 Fleet 的 Close；iloc[0, 0] 是 Apex 的 Industry。</div></div>
+<div class="q" data-ans="2" data-trap="1"><div class="qh">第 12 題 <span class="tag lv-陷阱">陷阱</span><span class="tag ai">⚠️ AI 常犯錯誤</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre>top = df.sort_values(&quot;EPS&quot;, ascending=False)
+print(top.iloc[1][&quot;Close&quot;], df.iloc[1][&quot;Close&quot;])</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>50 50</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>100 50</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>40 50</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>40 40</code></button></div>
+<div class="exp"><b class="r"></b><br>依 EPS 由大到小：Apex 5、Fleet 4、…，所以 top 的位置 1 是 Fleet（40）；df 沒排序，位置 1 仍是 Bolt（50）。排序後用 iloc 找「某家公司」會找錯。</div></div>
+<h2>4. 運算時按名字配對</h2>
+<div class="q" data-ans="3" data-trap="0"><div class="qh">第 13 題 <span class="tag lv-中等">中等</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre>price = pd.Series([90, 40], index=[&quot;Apex&quot;, &quot;Bolt&quot;])
+eps = pd.Series([4, 3], index=[&quot;Bolt&quot;, &quot;Apex&quot;])
+print((price / eps).tolist())</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>[30, 10]</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>[22.5, 13.333333333333334]</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>[10.0, 30.0]</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>[30.0, 10.0]</code></button></div>
+<div class="exp"><b class="r"></b><br>pandas 按名字配對：Apex 90 / 3 = 30.0、Bolt 40 / 4 = 10.0，不是第一個除以第一個。</div></div>
+<div class="q" data-ans="0" data-trap="1"><div class="qh">第 14 題 <span class="tag lv-陷阱">陷阱</span><span class="tag ai">⚠️ AI 常犯錯誤</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre>price = pd.Series([90, 40], index=[&quot;Apex&quot;, &quot;Bolt&quot;])
+eps = pd.Series([4, 3], index=[&quot;Bolt&quot;, &quot;Apex&quot;])
+print((price.values / eps.values).tolist())</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>[22.5, 13.333333333333334]</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>KeyError</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>[22.5, 13.33]</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>[30.0, 10.0]</code></button></div>
+<div class="exp"><b class="r"></b><br>.values 丟掉了 index，變成按位置配對：90 / 4、40 / 3，公司配錯了。兩份資料順序不同時一定會出錯。</div></div>
+<div class="q" data-ans="0" data-trap="0"><div class="qh">第 15 題 <span class="tag lv-中等">中等</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre>a = pd.Series([10, 20, 30], index=[&quot;Apex&quot;, &quot;Bolt&quot;, &quot;Crown&quot;])
+b = pd.Series([1, 2], index=[&quot;Crown&quot;, &quot;Delta&quot;])
+r = a + b
+print(len(r), r.count())</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>4 1</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>2 2</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>3 1</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>4 4</code></button></div>
+<div class="exp"><b class="r"></b><br>名字的聯集是 Apex、Bolt、Crown、Delta 共 4 個；只有 Crown 兩邊都有，其餘是 NaN，count() 不算 NaN → 1。</div></div>
+<div class="q" data-ans="2" data-trap="0"><div class="qh">第 16 題 <span class="tag lv-中等">中等</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre>w = pd.Series([2, 1], index=[&quot;Fleet&quot;, &quot;Bolt&quot;])
+print((df[&quot;Close&quot;] * w)[&quot;Bolt&quot;])</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>80.0</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>50</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>50.0</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>100.0</code></button></div>
+<div class="exp"><b class="r"></b><br>按名字配對：Bolt 的 Close 50 × w 的 Bolt 1 = 50。其他公司對不到而產生 NaN，整個結果變成 float，所以是 50.0。</div></div>
+<h2>5. 真實資料與單位</h2>
+<div class="q" data-ans="3" data-trap="1"><div class="qh">第 17 題 <span class="tag lv-陷阱">陷阱</span><span class="tag ai">⚠️ AI 常犯錯誤</span></div>
+<div class="stem">某股收盤價 500 元、殖利率 2.4%。執行以下程式碼，輸出的結果為何？</div><pre>close = 500.0     # 收盤價（元）
+yld = 2.4         # 殖利率（%）
+print(close * 1000 * yld / 100)   # 買 1 張一年領多少股利</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>1200.0</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>12.0</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>1200000.0</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>12000.0</code></button></div>
+<div class="exp"><b class="r"></b><br>殖利率欄位 2.4 代表 2.4%，要除以 100；1 張 = 1000 股：500 × 1000 × 0.024 = 12000 元。忘了除以 100 會變成 120 萬，不合理。</div></div>
+<div class="q" data-ans="3" data-trap="1"><div class="qh">第 18 題 <span class="tag lv-陷阱">陷阱</span><span class="tag ai">⚠️ AI 常犯錯誤</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre>w = pd.read_csv(&quot;val.csv&quot;, index_col=&quot;Ticker&quot;)
+print(w.index.tolist())</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>[0, 1]</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>[&#x27;50&#x27;, &#x27;2330&#x27;]</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>[&#x27;0050&#x27;, &#x27;2330&#x27;]</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>[50, 2330]</code></button></div>
+<div class="exp"><b class="r"></b><br>沒加 dtype，代碼被讀成整數：0050 變成 50。股票代碼要用 dtype={"Ticker": str} 讀成文字。</div></div>
+<div class="q" data-ans="1" data-trap="0"><div class="qh">第 19 題 <span class="tag lv-中等">中等</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre>w = pd.read_csv(&quot;val.csv&quot;, index_col=&quot;Ticker&quot;,
+                dtype={&quot;Ticker&quot;: str})
+print(w.loc[&quot;0050&quot;, &quot;PE&quot;], w.iloc[1, 0])</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>28.8 15.2</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>15.2 28.8</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>KeyError</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>15.2 15.2</code></button></div>
+<div class="exp"><b class="r"></b><br>代碼讀成文字後，loc["0050"] 找得到；iloc[1, 0] 是第 2 列（2330）的第 1 欄 PE。</div></div>
+<div class="q" data-ans="3" data-trap="0"><div class="qh">第 20 題 <span class="tag lv-基本">基本</span></div>
+<div class="stem">從證交所網站自己下載的 CSV，用 <code>pd.read_csv("my_download.csv")</code> 讀檔時出現 <code>UnicodeDecodeError: 'utf-8' codec can't decode…</code>。最可能的解法是？</div><pre>df = pd.read_csv(&quot;my_download.csv&quot;)
+# UnicodeDecodeError: &#x27;utf-8&#x27; codec can&#x27;t decode byte ...</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>加上 dtype={&quot;Ticker&quot;: str}</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>加上 thousands=&quot;,&quot;</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>加上 index_col=0</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>加上 encoding=&quot;cp950&quot;</code></button></div>
+<div class="exp"><b class="r"></b><br>錯誤訊息有 decode / codec，是編碼問題。證交所、政府網站的 CSV 常是 Big5（cp950），讀檔時加 encoding="cp950"。</div></div>
+<div class="foot">單元 3 題庫｜答案已用 Python 實際執行驗證</div></div><script>
+const total = document.querySelectorAll('.q').length;
+let done = 0, right = 0;
+function upd(){ document.getElementById('st').textContent = `已作答 ${done} / ${total}　答對 ${right}`; }
+function pick(btn){
+  const q = btn.closest('.q'); if(q.dataset.done) return;
+  q.dataset.done = 1; done++;
+  const ans = +q.dataset.ans, me = +btn.dataset.i;
+  q.querySelectorAll('.opt').forEach((b,i)=>{ b.disabled = true; if(i===ans) b.classList.add('ok'); });
+  const e = q.querySelector('.exp');
+  if(me===ans){ right++; e.querySelector('.r').textContent='✅ 答對了！'; }
+  else { btn.classList.add('no'); e.classList.add('wrong'); e.querySelector('.r').textContent='❌ 正確答案是 (' + 'ABCD'[ans] + ')'; }
+  e.classList.add('show'); upd();
+}
+function reset(){
+  document.querySelectorAll('.q').forEach(q=>{ delete q.dataset.done;
+    q.querySelectorAll('.opt').forEach(b=>{ b.disabled=false; b.classList.remove('ok','no'); });
+    const e=q.querySelector('.exp'); e.classList.remove('show','wrong'); });
+  done=0; right=0; upd(); window.scrollTo(0,0);
+}
+function filt(){
+  const t = document.getElementById('ft').checked;
+  document.querySelectorAll('.q').forEach(q=>{ q.classList.toggle('hide', t && q.dataset.trap!=='1'); });
+}
+upd();
+</script></body></html>

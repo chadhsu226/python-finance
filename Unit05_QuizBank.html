@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>單元 5 題庫｜時間序列與報酬率</title><style>
+body{margin:0;background:#f3f4f6;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;color:#1f2937}
+.wrap{max-width:900px;margin:0 auto;padding:1.5rem 1rem 4rem}
+.hero{background:#1e3a8a;color:#fff;border-radius:1rem;padding:1.6rem 1.8rem;margin-bottom:1rem}
+.hero .k{opacity:.8;font-size:.95rem}.hero h1{margin:.3rem 0;font-size:1.9rem}.hero p{margin:.2rem 0}
+.note{background:#fffbeb;border:2px solid #f59e0b;border-radius:.75rem;padding:.9rem 1.1rem;margin-bottom:1rem;line-height:1.6}
+.bar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);border-radius:.75rem;box-shadow:0 2px 8px rgba(0,0,0,.08);
+     padding:.6rem 1rem;margin-bottom:1rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.bar b{color:#1e3a8a}.bar button{margin-left:auto;background:#1e3a8a;color:#fff;border:0;border-radius:999px;padding:.35rem 1rem;cursor:pointer}
+.bar label{font-size:.9rem;cursor:pointer}
+h2{color:#1e3a8a;font-size:1.3rem;margin:1.6rem 0 .6rem;border-bottom:2px solid #1e3a8a;padding-bottom:.2rem}
+.q{background:#fff;border-radius:.75rem;box-shadow:0 1px 4px rgba(0,0,0,.08);padding:1rem 1.2rem;margin-bottom:.9rem}
+.qh{font-weight:700;margin-bottom:.5rem}.tag{display:inline-block;font-size:.78rem;font-weight:700;padding:.05rem .55rem;border-radius:999px;margin-left:.35rem}
+.lv-基本{background:#dbeafe;color:#1e40af}.lv-中等{background:#fef3c7;color:#92400e}.lv-陷阱{background:#fee2e2;color:#991b1b}
+.ai{background:#fce7f3;color:#9d174d}
+.stem{margin:.2rem 0 .5rem}
+pre{background:#1e1e1e;color:#d4d4d4;padding:.7rem 1rem;border-radius:.5rem;font-family:Consolas,"Courier New",monospace;font-size:.95rem;line-height:1.5;overflow-x:auto;margin:.4rem 0 .7rem}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:.45rem}
+@media(max-width:640px){.opts{grid-template-columns:1fr}}
+.opt{display:flex;gap:.5rem;align-items:flex-start;text-align:left;border:1.5px solid #d1d5db;background:#fff;border-radius:.5rem;padding:.45rem .7rem;cursor:pointer;font-size:1rem}
+.opt:hover{border-color:#1e3a8a}.opt .l{font-weight:700;color:#1e3a8a}
+.opt code{font-family:Consolas,monospace;white-space:pre-wrap}
+.opt.ok{border-color:#059669;background:#ecfdf5}.opt.no{border-color:#dc2626;background:#fef2f2}
+.opt:disabled{cursor:default;color:#1f2937;opacity:1}
+.exp{display:none;margin-top:.6rem;border-left:4px solid #059669;background:#ecfdf5;padding:.55rem .9rem;border-radius:.3rem;line-height:1.6}
+.exp.show{display:block}.exp.wrong{border-color:#dc2626;background:#fef2f2}
+table.d{border-collapse:collapse;margin:.4rem 0 .7rem;font-size:.95rem}
+table.d th{background:#1e3a8a;color:#fff;padding:.3rem .7rem}table.d td{border-bottom:1px solid #e5e7eb;padding:.3rem .7rem;text-align:center}
+.foot{color:#6b7280;font-size:.9rem;margin-top:2rem;text-align:center}
+.hide{display:none}
+</style></head><body><div class="wrap">
+<div class="hero"><div class="k">R 與 Python 金融計算｜115 學年度第 1 學期｜期末考複習題庫</div>
+<h1>單元 5 題庫：時間序列與報酬率</h1><p>日期 index・shift・pct_change・累積報酬・還原價・寬格式・日期排序　·　共 24 題</p></div>
+<div class="note">📝 <b>使用方式</b>：先在紙上寫下你預測的輸出，再點選答案。點選後會顯示正確答案和解析。<br>
+期末考是<b>紙筆、不開放 AI 的四選一選擇題</b>，題型和這份題庫相同，但<b>數字和情境會不一樣</b>，背答案沒有用，要弄懂原因。<br>
+標 <span class="tag ai">⚠️ AI 常犯錯誤</span> 的題目來自講義的「AI 常犯錯誤」專欄，是期末考的重點。</div>
+
+<div class="note">📋 <b>第 1～4、11、14、19、20、22 題使用的兩個物件 aaa 與 w</b>（由 mini_prices.csv 整理而來；3/7、3/8 是週末，沒有資料）
+<pre>aaa = df[df["Ticker"] == "AAA"].set_index("Date")[["Close", "Volume"]]
+w = df.pivot(index="Date", columns="Ticker", values="Close")</pre>
+<div style="display:flex;gap:2.5rem;flex-wrap:wrap;align-items:flex-start">
+<div><b>aaa</b>：AAA 的資料（index 是日期）<table class="d"><tr><th>Date</th><th>Close</th><th>Volume</th></tr><tr><td>2026-03-02</td><td>100</td><td>1200</td></tr><tr><td>2026-03-03</td><td>102</td><td>1500</td></tr><tr><td>2026-03-04</td><td>99</td><td>900</td></tr><tr><td>2026-03-05</td><td>105</td><td>2000</td></tr><tr><td>2026-03-06</td><td>110</td><td>2500</td></tr><tr><td>2026-03-09</td><td>108</td><td>1800</td></tr><tr><td>2026-03-10</td><td>112</td><td>1600</td></tr><tr><td>2026-03-11</td><td>115</td><td>2100</td></tr><tr><td>2026-03-12</td><td>113</td><td>1400</td></tr><tr><td>2026-03-13</td><td>120</td><td>3000</td></tr></table></div>
+<div><b>w</b>：寬格式收盤價，只有 Close（index 是日期）<table class="d"><tr><th>Date</th><th>AAA</th><th>BBB</th></tr><tr><td>2026-03-02</td><td>100</td><td>50</td></tr><tr><td>2026-03-03</td><td>102</td><td>50</td></tr><tr><td>2026-03-04</td><td>99</td><td>51</td></tr><tr><td>2026-03-05</td><td>105</td><td>49</td></tr><tr><td>2026-03-06</td><td>110</td><td>52</td></tr><tr><td>2026-03-09</td><td>108</td><td>53</td></tr><tr><td>2026-03-10</td><td>112</td><td>51</td></tr><tr><td>2026-03-11</td><td>115</td><td>54</td></tr><tr><td>2026-03-12</td><td>113</td><td>55</td></tr><tr><td>2026-03-13</td><td>120</td><td>56</td></tr></table></div>
+</div></div>
+<div class="bar"><span id="st"></span><label><input type="checkbox" id="ft" onchange="filt()"> 只看陷阱與 AI 常犯錯誤題</label><button onclick="reset()">全部重做</button></div>
+<h2>1. 日期 index</h2>
+<div class="q" data-ans="3" data-trap="0"><div class="qh">第 1 題 <span class="tag lv-基本">基本</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre>print(aaa.loc[&quot;2026-03-10&quot;, &quot;Volume&quot;])</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>1800</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>KeyError</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>112</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>1600</code></button></div>
+<div class="exp"><b class="r"></b><br>日期當 index，用日期取值，和單元 3 用公司名取值一樣。</div></div>
+<div class="q" data-ans="2" data-trap="0"><div class="qh">第 2 題 <span class="tag lv-中等">中等</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre>print(aaa.loc[&quot;2026-03-04&quot;:&quot;2026-03-09&quot;, &quot;Close&quot;].tolist())</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>[99, 105, 110, 108, 112]</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>[99, 105, 110]</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>[99, 105, 110, 108]</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>[102, 99, 105, 110, 108]</code></button></div>
+<div class="exp"><b class="r"></b><br>loc 的範圍包含結尾 3/9；3/7、3/8 是週末，本來就沒有資料。</div></div>
+<div class="q" data-ans="1" data-trap="1"><div class="qh">第 3 題 <span class="tag lv-陷阱">陷阱</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre>a = len(aaa.loc[:&quot;2026-03-06&quot;])
+b = len(aaa.loc[&quot;2026-03-07&quot;:&quot;2026-03-08&quot;])
+print(a, b)</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>4 0</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>5 0</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>5 2</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>6 0</code></button></div>
+<div class="exp"><b class="r"></b><br>開頭到 3/6（含）共 5 個交易日；3/7～3/8 是週末，資料中沒有這兩天，取出來是空的 → 0。交易日 ≠ 日曆日。</div></div>
+<div class="q" data-ans="2" data-trap="0"><div class="qh">第 4 題 <span class="tag lv-中等">中等</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre>print(aaa[&quot;Volume&quot;].idxmax(), aaa[&quot;Volume&quot;].max())</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>9 3000</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>2026-03-13 3000</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>2026-03-13 00:00:00 3000</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>2026-03-06 00:00:00 2500</code></button></div>
+<div class="exp"><b class="r"></b><br>idxmax 回傳 index，這裡 index 是日期，所以印出日期（帶有時間 00:00:00）。</div></div>
+<h2>2. shift 與 pct_change</h2>
+<div class="q" data-ans="2" data-trap="0"><div class="qh">第 5 題 <span class="tag lv-基本">基本</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre>c = pd.Series([40, 44, 33, 33])
+print(c.shift(1).tolist())</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>[40.0, 44.0, 33.0, nan]</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>[44.0, 33.0, 33.0, nan]</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>[nan, 40.0, 44.0, 33.0]</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>[nan, 40, 44, 33, 33]</code></button></div>
+<div class="exp"><b class="r"></b><br>shift(1) 全部往下移一格（把「昨天」搬到今天），第一個沒有昨天 → NaN，最後的 33 被擠出去；有 NaN 所以變成 float。</div></div>
+<div class="q" data-ans="0" data-trap="0"><div class="qh">第 6 題 <span class="tag lv-中等">中等</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre>c = pd.Series([40, 44, 33, 33])
+print(c.pct_change().round(2).tolist())</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>[nan, 0.1, -0.25, 0.0]</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>[0.1, -0.25, 0.0]</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>[nan, 4.0, -11.0, 0.0]</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>[nan, 0.1, -0.33, 0.0]</code></button></div>
+<div class="exp"><b class="r"></b><br>今天 ÷ 昨天 − 1：44/40−1 = 0.1、33/44−1 = −0.25、33/33−1 = 0。第一天沒有昨天 → NaN。（−0.33 是錯用今天當分母）</div></div>
+<div class="q" data-ans="2" data-trap="0"><div class="qh">第 7 題 <span class="tag lv-基本">基本</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre>c = pd.Series([40, 44, 33, 33])
+r = c.pct_change()
+print(r.count(), len(r))</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>4 4</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>4 3</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>3 4</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>3 3</code></button></div>
+<div class="exp"><b class="r"></b><br>長度還是 4，但第一個是 NaN，有效的報酬率只有 3 個。4 個價格只能算出 3 個報酬率。</div></div>
+<div class="q" data-ans="0" data-trap="1"><div class="qh">第 8 題 <span class="tag lv-陷阱">陷阱</span><span class="tag ai">⚠️ AI 常犯錯誤</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre>c = pd.Series([40, 44, 33, 33])
+print(c.shift(-1).tolist())</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>[44.0, 33.0, 33.0, nan]</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>[nan, 40.0, 44.0, 33.0]</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>[44, 33, 33]</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>[33.0, 33.0, 44.0, 40.0]</code></button></div>
+<div class="exp"><b class="r"></b><br>shift(−1) 往上移，把「明天」的價格放到今天這一列，最後一天沒有明天 → NaN。用到 shift(−1) 就是用了未來的資料，要特別小心。</div></div>
+<div class="q" data-ans="0" data-trap="0"><div class="qh">第 9 題 <span class="tag lv-中等">中等</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre>c = pd.Series([40, 44, 33, 33])
+d = c - c.shift(1)
+print(d.sum(), d.max())</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>-7.0 4.0</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>-7.0 44.0</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>7.0 4.0</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>nan 4.0</code></button></div>
+<div class="exp"><b class="r"></b><br>每日漲跌：NaN、4、−11、0；sum 略過 NaN = −7.0（剛好等於 33 − 40）；最大漲幅 4.0。</div></div>
+<h2>3. 累積報酬：連乘，不能加總</h2>
+<div class="q" data-ans="0" data-trap="1"><div class="qh">第 10 題 <span class="tag lv-陷阱">陷阱</span><span class="tag ai">⚠️ AI 常犯錯誤</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre>v = pd.Series([0.2, -0.2])
+print(round((1 + v).prod() - 1, 4), v.sum())</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>-0.04 0.0</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>0.0 0.0</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>0.0 -0.04</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>-0.04 -0.04</code></button></div>
+<div class="exp"><b class="r"></b><br>1.2 × 0.8 = 0.96 → 實際虧 4%；直接加總卻是 0。報酬率要用 (1 + r) 連乘。</div></div>
+<div class="q" data-ans="3" data-trap="0"><div class="qh">第 11 題 <span class="tag lv-中等">中等</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre>r = aaa[&quot;Close&quot;].iloc[:6].pct_change()
+print(round((1 + r).prod() - 1, 4))</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>0.0798</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>0.1</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>nan</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>0.08</code></button></div>
+<div class="exp"><b class="r"></b><br>前 6 天是 100～108。連乘所有日報酬 = 最後 ÷ 第一天 − 1 = 108 / 100 − 1 = 0.08，中間怎麼漲跌都不影響。prod() 會略過 NaN。</div></div>
+<div class="q" data-ans="2" data-trap="0"><div class="qh">第 12 題 <span class="tag lv-中等">中等</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre>g = (1 + pd.Series([0.1, 0.1, -0.5])).cumprod()
+print(g.round(3).tolist())</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>[1.1, 1.21, 0.71]</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>[0.1, 0.21, -0.395]</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>[1.1, 1.21, 0.605]</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>[1.1, 1.2, 0.7]</code></button></div>
+<div class="exp"><b class="r"></b><br>cumprod 是累積連乘：1.1、1.1 × 1.1 = 1.21、1.21 × 0.5 = 0.605。</div></div>
+<div class="q" data-ans="0" data-trap="1"><div class="qh">第 13 題 <span class="tag lv-陷阱">陷阱</span><span class="tag ai">⚠️ AI 常犯錯誤</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre>r = pd.Series([0.1, -0.1, 0.1, -0.1])
+print(round(r.sum(), 4), round((1 + r).prod() - 1, 4))</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>0.0 -0.0199</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>0.0 0.0</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>-0.0199 0.0</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>0.0 -0.02</code></button></div>
+<div class="exp"><b class="r"></b><br>加總是 0；實際 (1.1 × 0.9)² − 1 = 0.9801 − 1 = −0.0199。漲跌反覆越多次，加總和真實報酬差越多。</div></div>
+<div class="q" data-ans="3" data-trap="0"><div class="qh">第 14 題 <span class="tag lv-中等">中等</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre>c = aaa[&quot;Close&quot;].iloc[5:]
+print((c / c.iloc[0]).round(3).tolist())</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>[1.08, 1.12, 1.15, 1.13, 1.2]</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>[1.0, 1.037, 1.027, 0.983, 1.062]</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>[0.0, 0.037, 0.065, 0.046, 0.111]</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>[1.0, 1.037, 1.065, 1.046, 1.111]</code></button></div>
+<div class="exp"><b class="r"></b><br>iloc[5:] 從 3/9 開始（108、112、115、113、120），標準化就是每天都除以第一天的 108。（最後一個選項是日報酬，不是標準化）</div></div>
+<h2>4. 收盤價 vs. 還原收盤價</h2>
+<div class="q" data-ans="1" data-trap="1"><div class="qh">第 15 題 <span class="tag lv-基本">基本</span><span class="tag ai">⚠️ AI 常犯錯誤</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre># 昨天收 60，今天除息 3 元，收 57
+c = pd.Series([60, 57])
+print(round(c.pct_change().iloc[-1], 4))</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>-0.0526</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>-0.05</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>0.0</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>-3</code></button></div>
+<div class="exp"><b class="r"></b><br>只看收盤價，看起來跌了 5%；但投資人拿到 3 元股利，實際沒有賺賠。</div></div>
+<div class="q" data-ans="3" data-trap="1"><div class="qh">第 16 題 <span class="tag lv-中等">中等</span><span class="tag ai">⚠️ AI 常犯錯誤</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre># 昨天收 60，今天除息 3 元，收 58.5
+close = pd.Series([60, 58.5])
+adj = pd.Series([57, 58.5])     # 昨天的價格扣掉股利
+r1 = close.pct_change().iloc[-1]
+r2 = adj.pct_change().iloc[-1]
+print(round(r1, 4), round(r2, 4))</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>-0.025 -0.025</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>0.0263 -0.025</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>-0.025 0.0</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>-0.025 0.0263</code></button></div>
+<div class="exp"><b class="r"></b><br>用收盤價：58.5 / 60 − 1 = −2.5%；用還原價：58.5 / 57 − 1 = +2.63%，這才是投資人真正的報酬。算報酬一律用 Adj Close。</div></div>
+<div class="q" data-ans="1" data-trap="1"><div class="qh">第 17 題 <span class="tag lv-陷阱">陷阱</span><span class="tag ai">⚠️ AI 常犯錯誤</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre># 1 股拆成 2 股，價格 120 → 61
+close = pd.Series([120, 61])
+adj = pd.Series([60, 61])
+print(round(close.pct_change().iloc[-1], 4),
+      round(adj.pct_change().iloc[-1], 4))</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>0.0167 0.0167</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>-0.4917 0.0167</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>-0.4917 -0.4917</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>-0.5 0.0</code></button></div>
+<div class="exp"><b class="r"></b><br>沒調整的收盤價出現「假暴跌」−49%；但持股數變成 2 倍，實際是 61 / 60 − 1 = +1.67%。</div></div>
+<div class="q" data-ans="3" data-trap="0"><div class="qh">第 18 題 <span class="tag lv-中等">中等</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre>close = pd.Series([100, 98, 103])   # 第 2 天除息 4 元
+adj = pd.Series([96, 98, 103])
+print(round(close.iloc[-1] / close.iloc[0] - 1, 4),
+      round(adj.iloc[-1] / adj.iloc[0] - 1, 4))</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>0.0729 0.03</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>0.07 0.0729</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>0.03 0.03</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>0.03 0.0729</code></button></div>
+<div class="exp"><b class="r"></b><br>收盤價報酬 3%，還原價報酬 103 / 96 − 1 ≈ 7.29%。差距就是股利，用 Close 會低估報酬。</div></div>
+<h2>5. 多檔股票：寬格式</h2>
+<div class="q" data-ans="1" data-trap="0"><div class="qh">第 19 題 <span class="tag lv-基本">基本</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre>print((w.iloc[4] / w.iloc[0] - 1).round(2).tolist())</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>[1.1, 1.04]</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>[0.1, 0.04]</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>[0.2, 0.12]</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>[0.1, 0.1]</code></button></div>
+<div class="exp"><b class="r"></b><br>w.iloc[4] 是第 5 天（3/6）：AAA 110 / 100 − 1、BBB 52 / 50 − 1，每一欄各自計算。</div></div>
+<div class="q" data-ans="2" data-trap="0"><div class="qh">第 20 題 <span class="tag lv-中等">中等</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre>r = w.pct_change()
+print(r.shape, r.count().tolist())</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>(10, 2) [10, 10]</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>(2, 10) [9, 9]</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>(10, 2) [9, 9]</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>(9, 2) [9, 9]</code></button></div>
+<div class="exp"><b class="r"></b><br>pct_change 不會刪掉第一列，shape 仍是 10 天 × 2 檔；每一欄第一個是 NaN，有效報酬各 9 個。</div></div>
+<div class="q" data-ans="1" data-trap="0"><div class="qh">第 21 題 <span class="tag lv-中等">中等</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre>long = pd.DataFrame({&quot;Date&quot;: [&quot;03-02&quot;, &quot;03-02&quot;, &quot;03-03&quot;, &quot;03-03&quot;],
+                     &quot;Ticker&quot;: [&quot;AAA&quot;, &quot;BBB&quot;, &quot;AAA&quot;, &quot;BBB&quot;],
+                     &quot;Close&quot;: [100, 50, 102, 50]})
+wide = long.pivot(index=&quot;Date&quot;, columns=&quot;Ticker&quot;, values=&quot;Close&quot;)
+print(wide.shape, wide.loc[&quot;03-03&quot;, &quot;AAA&quot;])</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>(4, 2) 102</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>(2, 2) 102</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>(2, 2) 50</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>(4, 3) 102</code></button></div>
+<div class="exp"><b class="r"></b><br>長格式 4 列（2 天 × 2 檔）→ 寬格式 2 天 × 2 檔；loc[日期, 代碼] 取到 AAA 3/3 的 102。</div></div>
+<div class="q" data-ans="1" data-trap="0"><div class="qh">第 22 題 <span class="tag lv-中等">中等</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre>print(w[&quot;BBB&quot;].pct_change().idxmin())</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>2026-03-02 00:00:00</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>2026-03-05 00:00:00</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>49</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>2026-03-10 00:00:00</code></button></div>
+<div class="exp"><b class="r"></b><br>BBB 兩次下跌：3/5（51 → 49，−3.92%）、3/10（53 → 51，−3.77%）。前者跌幅較大；idxmin 回傳日期。</div></div>
+<h2>6. 日期順序最重要</h2>
+<div class="q" data-ans="0" data-trap="1"><div class="qh">第 23 題 <span class="tag lv-陷阱">陷阱</span><span class="tag ai">⚠️ AI 常犯錯誤</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre>x = pd.Series([90, 100, 80],
+              index=pd.to_datetime([&quot;2026-01-07&quot;, &quot;2026-01-06&quot;, &quot;2026-01-05&quot;]))
+print(x.pct_change().round(3).tolist())</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>[nan, 0.111, -0.2]</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>[nan, 0.25, -0.1]</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>[nan, -0.2, 0.111]</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>[nan, -0.1, 0.25]</code></button></div>
+<div class="exp"><b class="r"></b><br>資料是「新到舊」，pct_change 照列的順序算，變成用明天除以今天，漲跌方向全部相反（實際是 80 → 100 → 90）。</div></div>
+<div class="q" data-ans="3" data-trap="1"><div class="qh">第 24 題 <span class="tag lv-中等">中等</span><span class="tag ai">⚠️ AI 常犯錯誤</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre>x = pd.Series([90, 100, 80],
+              index=pd.to_datetime([&quot;2026-01-07&quot;, &quot;2026-01-06&quot;, &quot;2026-01-05&quot;]))
+print(x.sort_index().pct_change().round(3).tolist())</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>[0.25, -0.1, nan]</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>[nan, -0.1, 0.25]</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>[nan, 0.111, -0.2]</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>[nan, 0.25, -0.1]</code></button></div>
+<div class="exp"><b class="r"></b><br>先 sort_index() 排成由舊到新（80、100、90），再算報酬：100/80−1 = 0.25、90/100−1 = −0.1。</div></div>
+<div class="foot">單元 5 題庫｜答案已用 Python 實際執行驗證</div></div><script>
+const total = document.querySelectorAll('.q').length;
+let done = 0, right = 0;
+function upd(){ document.getElementById('st').textContent = `已作答 ${done} / ${total}　答對 ${right}`; }
+function pick(btn){
+  const q = btn.closest('.q'); if(q.dataset.done) return;
+  q.dataset.done = 1; done++;
+  const ans = +q.dataset.ans, me = +btn.dataset.i;
+  q.querySelectorAll('.opt').forEach((b,i)=>{ b.disabled = true; if(i===ans) b.classList.add('ok'); });
+  const e = q.querySelector('.exp');
+  if(me===ans){ right++; e.querySelector('.r').textContent='✅ 答對了！'; }
+  else { btn.classList.add('no'); e.classList.add('wrong'); e.querySelector('.r').textContent='❌ 正確答案是 (' + 'ABCD'[ans] + ')'; }
+  e.classList.add('show'); upd();
+}
+function reset(){
+  document.querySelectorAll('.q').forEach(q=>{ delete q.dataset.done;
+    q.querySelectorAll('.opt').forEach(b=>{ b.disabled=false; b.classList.remove('ok','no'); });
+    const e=q.querySelector('.exp'); e.classList.remove('show','wrong'); });
+  done=0; right=0; upd(); window.scrollTo(0,0);
+}
+function filt(){
+  const t = document.getElementById('ft').checked;
+  document.querySelectorAll('.q').forEach(q=>{ q.classList.toggle('hide', t && q.dataset.trap!=='1'); });
+}
+upd();
+</script></body></html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>單元 2 題庫｜流程控制與函式</title><style>
+body{margin:0;background:#f3f4f6;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;color:#1f2937}
+.wrap{max-width:900px;margin:0 auto;padding:1.5rem 1rem 4rem}
+.hero{background:#1e3a8a;color:#fff;border-radius:1rem;padding:1.6rem 1.8rem;margin-bottom:1rem}
+.hero .k{opacity:.8;font-size:.95rem}.hero h1{margin:.3rem 0;font-size:1.9rem}.hero p{margin:.2rem 0}
+.note{background:#fffbeb;border:2px solid #f59e0b;border-radius:.75rem;padding:.9rem 1.1rem;margin-bottom:1rem;line-height:1.6}
+.bar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);border-radius:.75rem;box-shadow:0 2px 8px rgba(0,0,0,.08);
+     padding:.6rem 1rem;margin-bottom:1rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.bar b{color:#1e3a8a}.bar button{margin-left:auto;background:#1e3a8a;color:#fff;border:0;border-radius:999px;padding:.35rem 1rem;cursor:pointer}
+.bar label{font-size:.9rem;cursor:pointer}
+h2{color:#1e3a8a;font-size:1.3rem;margin:1.6rem 0 .6rem;border-bottom:2px solid #1e3a8a;padding-bottom:.2rem}
+.q{background:#fff;border-radius:.75rem;box-shadow:0 1px 4px rgba(0,0,0,.08);padding:1rem 1.2rem;margin-bottom:.9rem}
+.qh{font-weight:700;margin-bottom:.5rem}.tag{display:inline-block;font-size:.78rem;font-weight:700;padding:.05rem .55rem;border-radius:999px;margin-left:.35rem}
+.lv-基本{background:#dbeafe;color:#1e40af}.lv-中等{background:#fef3c7;color:#92400e}.lv-陷阱{background:#fee2e2;color:#991b1b}
+.ai{background:#fce7f3;color:#9d174d}
+.stem{margin:.2rem 0 .5rem}
+pre{background:#1e1e1e;color:#d4d4d4;padding:.7rem 1rem;border-radius:.5rem;font-family:Consolas,"Courier New",monospace;font-size:.95rem;line-height:1.5;overflow-x:auto;margin:.4rem 0 .7rem}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:.45rem}
+@media(max-width:640px){.opts{grid-template-columns:1fr}}
+.opt{display:flex;gap:.5rem;align-items:flex-start;text-align:left;border:1.5px solid #d1d5db;background:#fff;border-radius:.5rem;padding:.45rem .7rem;cursor:pointer;font-size:1rem}
+.opt:hover{border-color:#1e3a8a}.opt .l{font-weight:700;color:#1e3a8a}
+.opt code{font-family:Consolas,monospace;white-space:pre-wrap}
+.opt.ok{border-color:#059669;background:#ecfdf5}.opt.no{border-color:#dc2626;background:#fef2f2}
+.opt:disabled{cursor:default;color:#1f2937;opacity:1}
+.exp{display:none;margin-top:.6rem;border-left:4px solid #059669;background:#ecfdf5;padding:.55rem .9rem;border-radius:.3rem;line-height:1.6}
+.exp.show{display:block}.exp.wrong{border-color:#dc2626;background:#fef2f2}
+table.d{border-collapse:collapse;margin:.4rem 0 .7rem;font-size:.95rem}
+table.d th{background:#1e3a8a;color:#fff;padding:.3rem .7rem}table.d td{border-bottom:1px solid #e5e7eb;padding:.3rem .7rem;text-align:center}
+.foot{color:#6b7280;font-size:.9rem;margin-top:2rem;text-align:center}
+.hide{display:none}
+</style></head><body><div class="wrap">
+<div class="hero"><div class="k">R 與 Python 金融計算｜115 學年度第 1 學期｜期末考複習題庫</div>
+<h1>單元 2 題庫：流程控制與函式</h1><p>if・for・while・break・def・交易成本　·　共 21 題</p></div>
+<div class="note">📝 <b>使用方式</b>：先在紙上寫下你預測的輸出，再點選答案。點選後會顯示正確答案和解析。<br>
+期末考是<b>紙筆、不開放 AI 的四選一選擇題</b>，題型和這份題庫相同，但<b>數字和情境會不一樣</b>，背答案沒有用，要弄懂原因。<br>
+標 <span class="tag ai">⚠️ AI 常犯錯誤</span> 的題目來自講義的「AI 常犯錯誤」專欄，是期末考的重點。</div>
+
+<div class="note">📌 交易成本簡化規則（全課程一致）：手續費 0.1425%、<b>最低 20 元</b>；證交稅 0.3%，<b>只有賣出時收</b>。</div>
+<div class="bar"><span id="st"></span><label><input type="checkbox" id="ft" onchange="filt()"> 只看陷阱與 AI 常犯錯誤題</label><button onclick="reset()">全部重做</button></div>
+<h2>1. if / elif / else</h2>
+<div class="q" data-ans="0" data-trap="1"><div class="qh">第 1 題 <span class="tag lv-基本">基本</span><span class="tag ai">⚠️ AI 常犯錯誤</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre>amount = 12000
+fee = amount * 0.001425
+if fee &lt; 20:
+    fee = 20
+print(fee)</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>20</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>37.1</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>12000</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>17.1</code></button></div>
+<div class="exp"><b class="r"></b><br>12000 × 0.001425 = 17.1，未滿 20 元，所以以 20 元計。忘記最低手續費是 AI 常見的漏寫規則。</div></div>
+<div class="q" data-ans="3" data-trap="0"><div class="qh">第 2 題 <span class="tag lv-中等">中等</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre>ret = 0.12
+if ret &gt; 0:
+    label = &quot;Gain&quot;
+elif ret &gt; 0.1:
+    label = &quot;Big gain&quot;
+else:
+    label = &quot;Loss&quot;
+print(label)</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>Gain
+Big gain</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>Big gain</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>Loss</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>Gain</code></button></div>
+<div class="exp"><b class="r"></b><br>if 由上往下檢查，第一個成立（ret > 0）就執行，後面的 elif 不會再看。範圍小的條件要放前面。</div></div>
+<div class="q" data-ans="1" data-trap="0"><div class="qh">第 3 題 <span class="tag lv-基本">基本</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre>price, ma, vol = 98, 100, 3000
+if price &gt; ma or vol &gt; 2000:
+    print(&quot;Watch&quot;)
+else:
+    print(&quot;Skip&quot;)</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>Skip</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>Watch</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>沒有任何輸出</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>Watch
+Skip</code></button></div>
+<div class="exp"><b class="r"></b><br>price > ma 不成立，但 vol > 2000 成立；or 只要一個成立就是 True。</div></div>
+<div class="q" data-ans="2" data-trap="1"><div class="qh">第 4 題 <span class="tag lv-陷阱">陷阱</span><span class="tag ai">⚠️ AI 常犯錯誤</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre>side, amount = &quot;Sell&quot;, 80000
+tax = 0
+if side == &quot;sell&quot;:
+    tax = amount * 0.003
+print(tax)</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>240.0</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>240</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>0</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>0.0</code></button></div>
+<div class="exp"><b class="r"></b><br>"Sell"（大寫 S）和 "sell" 不相等，字串比較會分大小寫，所以 if 不會執行，tax 仍是 0。程式不會報錯，只是少算了證交稅。</div></div>
+<h2>2. for 迴圈跑幾次？</h2>
+<div class="q" data-ans="0" data-trap="0"><div class="qh">第 5 題 <span class="tag lv-基本">基本</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre>print(list(range(2, 11, 3)))</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>[2, 5, 8]</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>[2, 5, 8, 10]</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>[3, 6, 9]</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>[2, 5, 8, 11]</code></button></div>
+<div class="exp"><b class="r"></b><br>從 2 開始、每次加 3：2、5、8；下一個 11 已不小於 11，不包含。</div></div>
+<div class="q" data-ans="0" data-trap="0"><div class="qh">第 6 題 <span class="tag lv-中等">中等</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre>n = 0
+for i in range(1, 6):
+    n += 1
+print(n, i)</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>5 5</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>6 6</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>5 6</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>6 5</code></button></div>
+<div class="exp"><b class="r"></b><br>range(1, 6) 是 1～5，共 5 次；迴圈結束後 i 停在最後一個值 5。</div></div>
+<div class="q" data-ans="2" data-trap="1"><div class="qh">第 7 題 <span class="tag lv-陷阱">陷阱</span><span class="tag ai">⚠️ AI 常犯錯誤</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre># 想算 1000 元、年報酬 10%，3 年後的終值
+fv = 1000
+for year in range(1, 3):
+    fv = fv * 1.1
+print(round(fv, 1))</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>1100.0</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>1331.0</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>1210.0</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>1464.1</code></button></div>
+<div class="exp"><b class="r"></b><br>range(1, 3) 只有 1、2，只跑 2 次，少算了一年。要寫 range(1, 4) 或 range(3)。迴圈多跑或少跑一次是 AI 常見錯誤。</div></div>
+<div class="q" data-ans="2" data-trap="1"><div class="qh">第 8 題 <span class="tag lv-陷阱">陷阱</span><span class="tag ai">⚠️ AI 常犯錯誤</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre>total = 0
+for p in [10, 20, 30]:
+    total = total + p
+    print(total)</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>30
+60</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>10
+20
+30</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>10
+30
+60</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>60</code></button></div>
+<div class="exp"><b class="r"></b><br>print 縮排在迴圈裡，每跑一次就印一次累加值：10、30、60。若要只印最後結果，print 要退回迴圈外。</div></div>
+<h2>3. 迴圈裡的財金計算</h2>
+<div class="q" data-ans="1" data-trap="0"><div class="qh">第 9 題 <span class="tag lv-中等">中等</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre>v = 200
+for r in [0.2, -0.2]:
+    v = v * (1 + r)
+print(round(v, 2))</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>240.0</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>192.0</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>200.0</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>208.0</code></button></div>
+<div class="exp"><b class="r"></b><br>200 × 1.2 = 240；240 × 0.8 = 192。漲 20% 再跌 20%，虧了 4%，不會回到 200。</div></div>
+<div class="q" data-ans="3" data-trap="0"><div class="qh">第 10 題 <span class="tag lv-中等">中等</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre>p = [50, 48, 48, 51, 47]
+down = 0
+for i in range(1, len(p)):
+    if p[i] &lt; p[i-1]:
+        down += 1
+print(down)</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>1</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>3</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>4</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>2</code></button></div>
+<div class="exp"><b class="r"></b><br>比較 4 次：48<50 ✔、48<48 ✘（平盤不算跌）、51<48 ✘、47<51 ✔ → 2 天。</div></div>
+<div class="q" data-ans="1" data-trap="1"><div class="qh">第 11 題 <span class="tag lv-陷阱">陷阱</span><span class="tag ai">⚠️ AI 常犯錯誤</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre>rets = [0.1, 0.1]
+total = 0
+for r in rets:
+    total = total + r
+v = 1
+for r in rets:
+    v = v * (1 + r)
+print(round(total, 2), round(v - 1, 2))</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>0.2 0.2</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>0.2 0.21</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>0.21 0.2</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>0.21 0.21</code></button></div>
+<div class="exp"><b class="r"></b><br>直接加總是 0.2；用 (1 + r) 連乘才是真正的累積報酬：1.1 × 1.1 − 1 = 0.21。報酬率不能直接相加。</div></div>
+<div class="q" data-ans="2" data-trap="0"><div class="qh">第 12 題 <span class="tag lv-中等">中等</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre>p = [20, 22, 21, 25]
+ch = []
+for i in range(1, len(p)):
+    ch.append(p[i] - p[i-1])
+print(ch, max(ch))</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>[20, 2, -1, 4] 20</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>[2, -1, 4, 5] 5</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>[2, -1, 4] 4</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>[2, 1, 4] 4</code></button></div>
+<div class="exp"><b class="r"></b><br>4 個價格只能算出 3 個漲跌：22−20、21−22、25−21；最大是 4。</div></div>
+<h2>4. while 與 break</h2>
+<div class="q" data-ans="2" data-trap="0"><div class="qh">第 13 題 <span class="tag lv-中等">中等</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre>m = 100
+y = 0
+while m &lt; 130:
+    m = m * 1.1
+    y += 1
+print(y)</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>2</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>4</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>3</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>30</code></button></div>
+<div class="exp"><b class="r"></b><br>100 → 110 → 121 → 133.1：121 < 130 還會再跑一次，第 3 次後才超過 130。</div></div>
+<div class="q" data-ans="1" data-trap="0"><div class="qh">第 14 題 <span class="tag lv-基本">基本</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre>for p in [100, 104, 111, 108, 115]:
+    if p &gt; 110:
+        print(&quot;Take profit&quot;, p)
+        break</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>Take profit 108</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>Take profit 111</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>Take profit 111
+Take profit 115</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>Take profit 115</code></button></div>
+<div class="exp"><b class="r"></b><br>遇到第一個超過 110 的 111 就印出並 break，後面的 115 不會再檢查。</div></div>
+<div class="q" data-ans="3" data-trap="0"><div class="qh">第 15 題 <span class="tag lv-中等">中等</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre>n = 1
+while n &lt; 20:
+    n = n * 3
+print(n)</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>20</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>81</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>9</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>27</code></button></div>
+<div class="exp"><b class="r"></b><br>n：1 → 3 → 9 → 27。9 < 20 還會再乘一次，所以最後會「超過」20。</div></div>
+<div class="q" data-ans="0" data-trap="1"><div class="qh">第 16 題 <span class="tag lv-陷阱">陷阱</span><span class="tag ai">⚠️ AI 常犯錯誤</span></div>
+<div class="stem">執行以下程式碼，會發生什麼事？</div><pre>money = 100
+while money &lt; 150:
+    print(money)
+money = money * 1.2</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>一直印出 100（無限迴圈）</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>100
+120
+144
+172.8</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>沒有任何輸出</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>100
+120
+144</code></button></div>
+<div class="exp"><b class="r"></b><br>最後一行沒有縮排，不屬於 while，所以迴圈裡的 money 永遠是 100，條件永遠成立 → 無限迴圈。縮排錯一格，結果完全不同。</div></div>
+<h2>5. def 自訂函式</h2>
+<div class="q" data-ans="0" data-trap="0"><div class="qh">第 17 題 <span class="tag lv-基本">基本</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre>def fee(amount, rate=0.001425):
+    return amount * rate
+print(fee(40000), fee(40000, 0.0005))</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>57.0 20.0</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>57 20</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>20.0 57.0</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>57.0 57.0</code></button></div>
+<div class="exp"><b class="r"></b><br>第一次用預設費率：40000 × 0.001425 = 57.0；第二次傳入的 0.0005 取代預設值：20.0。</div></div>
+<div class="q" data-ans="3" data-trap="1"><div class="qh">第 18 題 <span class="tag lv-陷阱">陷阱</span><span class="tag ai">⚠️ AI 常犯錯誤</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre>def ret(p0, p1):
+    r = (p1 - p0) / p0
+    print(r)
+x = ret(40, 44)
+print(x)</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>0.1</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>None</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>0.1
+0.1</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>0.1
+None</code></button></div>
+<div class="exp"><b class="r"></b><br>函式裡的 print 印出 0.1；但函式沒有 return，所以 x 是 None。要把結果交回去，必須用 return。</div></div>
+<div class="q" data-ans="1" data-trap="1"><div class="qh">第 19 題 <span class="tag lv-陷阱">陷阱</span><span class="tag ai">⚠️ AI 常犯錯誤</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre>def count_up(p):
+    n = 0
+    for i in range(1, len(p)):
+        if p[i] &gt; p[i-1]:
+            n += 1
+        return n
+print(count_up([10, 11, 12, 13]))</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>0</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>1</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>4</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>3</code></button></div>
+<div class="exp"><b class="r"></b><br>return 縮排在迴圈裡，第一次比較完就離開函式，回傳 1。return 應該退到和 for 對齊。</div></div>
+<div class="q" data-ans="3" data-trap="0"><div class="qh">第 20 題 <span class="tag lv-中等">中等</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre>def value(price, shares=1000):
+    return price * shares
+print(value(50), value(50, 500), value(shares=2, price=10))</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>50000 500 20</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>50 25000 20</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>50000 25000 12</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>50000 25000 20</code></button></div>
+<div class="exp"><b class="r"></b><br>value(50) 用預設 1000 股；value(50, 500) 依位置對應；最後一個用參數名稱指定，順序不影響：10 × 2 = 20。</div></div>
+<h2>6. 綜合：交易成本函式</h2>
+<div class="q" data-ans="0" data-trap="1"><div class="qh">第 21 題 <span class="tag lv-中等">中等</span><span class="tag ai">⚠️ AI 常犯錯誤</span></div>
+<div class="stem">執行以下程式碼，輸出的結果為何？</div><pre>def trade_cost(price, shares, side=&quot;buy&quot;):
+    amount = price * shares
+    fee = amount * 0.001425
+    if fee &lt; 20:
+        fee = 20
+    tax = 0
+    if side == &quot;sell&quot;:
+        tax = amount * 0.003
+    return round(fee + tax)
+print(trade_cost(20, 500), trade_cost(20, 500, &quot;sell&quot;))</pre><div class="opts"><button class="opt" data-i="0" onclick="pick(this)"><span class="l">(A)</span><code>20 50</code></button><button class="opt" data-i="1" onclick="pick(this)"><span class="l">(B)</span><code>20 20</code></button><button class="opt" data-i="2" onclick="pick(this)"><span class="l">(C)</span><code>14 30</code></button><button class="opt" data-i="3" onclick="pick(this)"><span class="l">(D)</span><code>14 44</code></button></div>
+<div class="exp"><b class="r"></b><br>成交金額 10000：手續費 14.25 未滿 20 → 20。賣出另收證交稅 10000 × 0.003 = 30，合計 50。</div></div>
+<div class="foot">單元 2 題庫｜答案已用 Python 實際執行驗證</div></div><script>
+const total = document.querySelectorAll('.q').length;
+let done = 0, right = 0;
+function upd(){ document.getElementById('st').textContent = `已作答 ${done} / ${total}　答對 ${right}`; }
+function pick(btn){
+  const q = btn.closest('.q'); if(q.dataset.done) return;
+  q.dataset.done = 1; done++;
+  const ans = +q.dataset.ans, me = +btn.dataset.i;
+  q.querySelectorAll('.opt').forEach((b,i)=>{ b.disabled = true; if(i===ans) b.classList.add('ok'); });
+  const e = q.querySelector('.exp');
+  if(me===ans){ right++; e.querySelector('.r').textContent='✅ 答對了！'; }
+  else { btn.classList.add('no'); e.classList.add('wrong'); e.querySelector('.r').textContent='❌ 正確答案是 (' + 'ABCD'[ans] + ')'; }
+  e.classList.add('show'); upd();
+}
+function reset(){
+  document.querySelectorAll('.q').forEach(q=>{ delete q.dataset.done;
+    q.querySelectorAll('.opt').forEach(b=>{ b.disabled=false; b.classList.remove('ok','no'); });
+    const e=q.querySelector('.exp'); e.classList.remove('show','wrong'); });
+  done=0; right=0; upd(); window.scrollTo(0,0);
+}
+function filt(){
+  const t = document.getElementById('ft').checked;
+  document.querySelectorAll('.q').forEach(q=>{ q.classList.toggle('hide', t && q.dataset.trap!=='1'); });
+}
+upd();
+</script></body></html>
